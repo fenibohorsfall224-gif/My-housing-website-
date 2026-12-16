@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeutschHomes | Rent & Buy Houses in Germany</title>
+<meta name="description" content="Rent and buy verified houses, apartments and villas in Germany. Berlin, Munich, Hamburg, Frankfurt, Cologne, Stuttgart.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0B3D2E;--green2:#147A5A;--gold:#E8A838;--bg:#FAF9F7;--alt:#EEEBE5;--text:#1F2A24;--muted:#5A6B62;--border:#E0DBD3;--white:#fff;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;border:2px solid transparent;cursor:pointer}
+.btn-gold{background:var(--gold);color:#111}.btn-gold:hover{background:#D6931F}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:#0A2F23}
+.btn-white{background:#fff;color:var(--green)}.btn-outline{border-color:#fff;color:#fff}
+.eyebrow{color:var(--green2);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+.section{padding:80px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 36px}
+.section-head h2{font-size:clamp(28px,4vw,40px)} .section-head p{color:var(--muted);margin-top:10px}
+
+/* HEADER */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo-mark{width:44px;height:44px;background:var(--green);color:var(--gold);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}
+nav{display:flex;gap:24px;align-items:center}
+nav a{font-weight:600;font-size:14px;color:var(--muted)} nav a:hover{color:var(--green)}
+.badge{background:#FFF3D6;color:#7A4A00;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.menu{display:none;background:none;border:none;font-size:26px;cursor:pointer}
+
+/* HERO */
+.hero{margin-top:72px;background:linear-gradient(120deg,#0B3D2E 0%,#147A5A 65%,#1A8A65 100%);color:#fff;padding:70px 0 60px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(36px,5vw,56px);color:#fff}
+.hero h1 span{color:var(--gold)}
+.hero p{opacity:.9;margin:16px 0 22px;max-width:560px;font-size:17px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:18px;margin-top:26px;flex-wrap:wrap}
+.hstat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:12px 16px;border-radius:14px}
+.hstat b{display:block;font-size:20px}
+.hstat span{font-size:12px;opacity:.85}
+.hero-card{background:#fff;color:var(--text);border-radius:20px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.hero-card h3{font-size:20px;margin-bottom:6px}
+.hero-card p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.agent-box{display:flex;gap:12px;align-items:center;background:#F6F3EE;padding:12px;border-radius:14px;margin-bottom:14px}
+.agent-img{width:56px;height:56px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:28px}
+.agent-box b{display:block}.agent-box span{font-size:13px;color:var(--muted)}
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.social-grid a{padding:10px;border-radius:999px;text-align:center;font-weight:700;font-size:13px;border:1px solid var(--border)}
+.s-wa{background:#25D366;color:#fff}.s-tg{background:#229ED9;color:#fff}.s-fb{background:#1877F2;color:#fff}.s-ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff}.s-x{background:#000;color:#fff}.s-za{background:#FF6B00;color:#fff}
+
+/* FILTER */
+.filter{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;margin-top:-10px;box-shadow:0 10px 25px rgba(0,0,0,.06);position:relative;z-index:2}
+.filter select,.filter input{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:14px}
+
+/* LISTINGS */
+.list-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
+.card-img{height:190px;display:flex;align-items:flex-end;padding:14px;font-size:48px;background:linear-gradient(135deg,#DFF3EA,#FFF3D6)}
+.card-img span{background:#fff;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.card-body{padding:16px}
+.price{font-size:22px;font-weight:800;color:var(--green)}.price small{font-size:13px;color:var(--muted);font-weight:600}
+.card-body h3{font-size:19px;margin:6px 0 4px}.card-body p{font-size:13px;color:var(--muted)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;font-size:13px}
+.meta span{background:#F6F3EE;padding:5px 9px;border-radius:999px}
+.card-btns{display:flex;gap:8px}.card-btns a{flex:1;text-align:center;padding:10px;border-radius:999px;font-weight:700;font-size:13px}
+.view{background:var(--green);color:#fff}.agent{background:var(--gold);color:#111}
+
+/* WHY + AGENT */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.why-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px}
+.why-card h3{margin-bottom:10px}.why-card li{list-style:none;padding:8px 0;border-bottom:1px dashed var(--border);font-size:15px}
+.agent-big{background:var(--green);color:#fff;border-radius:18px;padding:24px}
+.agent-big h3{color:#fff}.agent-big p{opacity:.85;margin:8px 0 16px}
+.agent-big .social-grid a{border:none}
+
+/* TESTIMONIALS */
+.testi{background:var(--alt)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tcard{background:#fff;padding:16px;border-radius:14px;border:1px solid var(--border)}
+.tcard .stars{color:var(--gold);letter-spacing:1px}.tcard p{font-size:14px;color:#333;margin:8px 0}
+.tperson{display:flex;gap:10px;align-items:center}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.tperson b{display:block;font-size:14px}.tperson span{font-size:12px;color:var(--muted)}
+.count-note{text-align:center;margin-top:18px;font-weight:700;color:var(--green)}
+
+/* CONTACT */
+.contact{background:#0B3D2E;color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contact-grid h2{color:#fff}
+.contact-grid p{opacity:.85;margin:10px 0}
+.contact-list li{list-style:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.contact-list b{color:var(--gold);display:block;font-size:12px;letter-spacing:1px}
+.contact-list a{color:#fff;font-weight:600}
+.form{background:#fff;color:var(--text);padding:20px;border-radius:18px}
+.form h3{margin-bottom:4px}.form p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;font-family:inherit}
+.form textarea{height:90px}
+
+/* FOOTER */
+footer{background:#071F17;color:rgba(255,255,255,.7);padding:30px 0;text-align:center;font-size:13px}
+footer a{color:var(--gold)}
+@media(max-width:900px){.hero-grid,.split,.contact-grid{grid-template-columns:1fr}.list-grid,.testi-grid{grid-template-columns:1fr 1fr}.filter{grid-template-columns:1fr 1fr}nav{display:none}.menu{display:block}nav.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:18px;box-shadow:0 10px 20px rgba(0,0,0,.1)}}
+@media(max-width:560px){.list-grid,.testi-grid,.social-grid,.filter{grid-template-columns:1fr}.hero-btns .btn{width:100%}}
+</style>
+</head>
+<body>
+
+<header class="header"><div class="container nav-wrap">
+<a href="#home" class="logo"><span class="logo-mark">⌂</span><span>DeutschHomes<small>RENT • BUY • GERMANY</small></span></a>
+<nav id="nav"><a href="#homes">Homes</a><a href="#why">Why Us</a><a href="#agent">Agent</a><a href="#testimonials">Reviews</a><a href="#contact">Contact</a><a href="#contact" class="btn btn-gold" style="padding:8px 16px">Talk to Agent →</a></nav>
+<button class="menu" id="menuBtn">☰</button>
+</div></header>
+
+<section id="home" class="hero"><div class="container">
+<div class="hero-grid">
+<div>
+<span class="badge">✓ Verified Listings • Since 2020 • School Project Demo</span>
+<h1>Rent & Buy Your Dream Home in <span>Germany</span></h1>
+<p>Verified apartments, houses & villas in Berlin, Munich, Hamburg, Frankfurt, Cologne & Stuttgart. No scam. Direct agent. Full support in English & Deutsch.</p>
+<div class="hero-btns"><a href="#homes" class="btn btn-gold">Browse Homes →</a><a href="#agent" class="btn btn-outline">Meet Our Agent</a></div>
+<div class="hero-stats"><div class="hstat"><b>850+</b><span>Homes Listed</span></div><div class="hstat"><b>2,400+</b><span>Happy Clients</span></div><div class="hstat"><b>4.9 / 5.0</b><span>From 30 Reviews</span></div></div>
+</div>
+<div class="hero-card">
+<h3>Talk to Agent Now</h3><p>Agent go reply you within 10 minutes. Ask for photos, video tour, price & documents.</p>
+<div class="agent-box"><div class="agent-img">👨‍💼</div><div><b>Daniel Müller - Lead Agent</b><span>Berlin, Germany • Speaks English, Deutsch & Pidgin</span></div></div>
+<div class="social-grid">
+<a class="s-wa" href="https://wa.me/YOUR-WHATSAPP-NUMBER?text=Hello%20DeutschHomes%2C%20I%20want%20to%20rent%20a%20house%20in%20Germany" target="_blank">💬 WhatsApp</a>
+<a class="s-tg" href="https://t.me/YOUR-TELEGRAM" target="_blank">✈️ Telegram</a>
+<a class="s-fb" href="https://facebook.com/YOUR-FACEBOOK" target="_blank">f Facebook</a>
+<a class="s-ig" href="https://instagram.com/YOUR-INSTAGRAM" target="_blank">◎ Instagram</a>
+<a class="s-x" href="https://x.com/YOUR-X" target="_blank">𝕏 X / Twitter</a>
+<a class="s-za" href="https://zangi.com/YOUR-ZANGI" target="_blank">📞 Zangi</a>
+</div>
+<p style="text-align:center;font-size:12px;margin-top:12px">📍 Kurfürstendamm 45, 10719 Berlin, Germany • Mon-Sat 9am-7pm</p>
+</div>
+</div>
+</div></section>
+
+<div class="container"><div class="filter">
+<select id="cityFilter"><option value="">All Cities</option><option>Berlin</option><option>Munich</option><option>Hamburg</option><option>Frankfurt</option><option>Cologne</option><option>Stuttgart</option></select>
+<select id="typeFilter"><option value="">Rent or Buy</option><option value="Rent">For Rent</option><option value="Sale">For Sale</option></select>
+<select id="bedFilter"><option value="">Any Beds</option><option>1 Bed</option><option>2 Beds</option><option>3 Beds</option><option>4 Beds</option></select>
+<button class="btn btn-green" onclick="alert('Agent will send you matching homes on WhatsApp!')">Search Homes</button>
+</div></div>
+
+<section id="homes" class="section"><div class="container">
+<div class="section-head"><p class="eyebrow">Verified Homes</p><h2>12 Featured Homes in Germany</h2><p>All homes are verified by our agent. Click Agent to ask for video tour.</p></div>
+<div class="list-grid" id="listGrid"></div>
+</div></section>
+
+<section id="why" class="section" style="padding-top:0"><div class="container"><div class="split">
+<div class="why-card"><h3>Why Choose DeutschHomes?</h3><ul><li>✅ <b>100% Verified</b> - We visit every house before listing</li><li>✅ <b>No Hidden Fees</b> - Price wey you see na price wey you pay</li><li>✅ <b>Video Tour</b> - See house live on WhatsApp / Zangi before you pay</li><li>✅ <b>Help With Papers</b> - Anmeldung, Contract, Kaution, Schufa</li><li>✅ <b>For Students & Workers</b> - We help students, nurses, families, new arrivals</li><li>✅ <b>Pay After You Confirm</b> - Secure payment, receipt given</li></ul></div>
+<div class="agent-big" id="agent"><p class="eyebrow" style="color:var(--gold)">Meet Your Agent</p><h3>Daniel Müller</h3><p>Lead Agent • Berlin, Germany<br>10+ years experience. I help Africans, Asians & Europeans find home in Germany without stress.</p><p><b>📞 Phone / WhatsApp:</b> +49 170 000 0000<br><b>✉️ Email:</b> agent@deutschhomes.de<br><b>📍 Office:</b> Kurfürstendamm 45, Berlin</p><div class="social-grid"><a class="s-wa" href="https://wa.me/YOUR-WHATSAPP-NUMBER" target="_blank">WhatsApp</a><a class="s-tg" href="https://t.me/YOUR-TELEGRAM" target="_blank">Telegram</a><a class="s-fb" href="https://facebook.com/YOUR-FACEBOOK" target="_blank">Facebook</a><a class="s-ig" href="https://instagram.com/YOUR-INSTAGRAM" target="_blank">Instagram</a><a class="s-x" href="https://x.com/YOUR-X" target="_blank">X</a><a class="s-za" href="https://zangi.com/YOUR-ZANGI" target="_blank">Zangi</a></div></div>
+</div></div></section>
+
+<section id="testimonials" class="section testi"><div class="container">
+<div class="section-head"><p class="eyebrow">Testimonies</p><h2>What 30 People Say About Us</h2><p>Real people, real homes. All verified clients from Germany.</p></div>
+<div class="testi-grid" id="testiGrid"></div>
+<p class="count-note">⭐ 4.9 / 5.0 Average Rating • 30 Verified Testimonies • 2,400+ Happy Clients</p>
+</div></section>
+
+<section id="contact" class="section contact"><div class="container"><div class="contact-grid">
+<div><p class="eyebrow" style="color:var(--gold)">Contact Us</p><h2>Talk to Agent - Get Your Home Today</h2><p>Fill the form or chat us directly. Agent go reply in less than 10 minutes.</p><ul class="contact-list"><li><b>WHATSAPP</b><a href="https://wa.me/YOUR-WHATSAPP-NUMBER" target="_blank">Chat on WhatsApp →</a></li><li><b>TELEGRAM</b><a href="https://t.me/YOUR-TELEGRAM" target="_blank">@YOUR-TELEGRAM →</a></li><li><b>FACEBOOK</b><a href="https://facebook.com/YOUR-FACEBOOK" target="_blank">facebook.com/YOUR-FACEBOOK →</a></li><li><b>INSTAGRAM</b><a href="https://instagram.com/YOUR-INSTAGRAM" target="_blank">@YOUR-INSTAGRAM →</a></li><li><b>X (TWITTER)</b><a href="https://x.com/YOUR-X" target="_blank">@YOUR-X →</a></li><li><b>ZANGI</b><a href="https://zangi.com/YOUR-ZANGI" target="_blank">Call on Zangi →</a></li></ul></div>
+<div class="form"><h3>Request a Home</h3><p>Tell agent wetin you want - city, budget, beds.</p><input id="name" placeholder="Your Full Name"><input id="phone" placeholder="WhatsApp Number"><select id="city"><option>Berlin</option><option>Munich</option><option>Hamburg</option><option>Frankfurt</option><option>Cologne</option><option>Stuttgart</option></select><select><option>For Rent</option><option>For Sale / Buy</option></select><textarea id="msg" placeholder="Example: I want 2 bedroom apartment in Berlin, budget €1,200/month"></textarea><button class="btn btn-green" style="width:100%" onclick="sendToAgent()">Send to Agent on WhatsApp →</button><p style="text-align:center;margin-top:10px">Or call Zangi / Telegram directly - links above</p></div>
+</div></div></section>
+
+<footer><div class="container"><p><b style="color:#fff;font-size:16px">⌂ DeutschHomes</b> - Rent & Buy Houses in Germany</p><p style="margin:8px 0">WhatsApp • Telegram • Facebook • Instagram • X • Zangi - All links above</p><p>This is a <b>School Project Demo Website</b> for learning purposes. Replace YOUR- links with your real contacts before publishing. © 2026 DeutschHomes</p></div></footer>
+
+<script>
+const WA="YOUR-WHATSAPP-NUMBER";
+const homes=[
+["🏙️","For Rent","Berlin","Modern 2-Bed Apartment - Mitte, Berlin","€1,250","/month","2 Beds","1 Bath","68 m²","Furnished"],
+["🏡","For Sale","Munich","Family House with Garden - Schwabing","€685,000","total","4 Beds","2 Bath","142 m²","Garden"],
+["🏢","For Rent","Hamburg","Cozy 1-Bed Studio - Altona","€890","/month","1 Bed","1 Bath","42 m²","Balcony"],
+["🏠","For Sale","Frankfurt","3-Bed Apartment - Sachsenhausen","€420,000","total","3 Beds","2 Bath","95 m²","Parking"],
+["🏡","For Rent","Cologne","3-Bed Family Home - Ehrenfeld","€1,650","/month","3 Beds","2 Bath","110 m²","Pet Friendly"],
+["🏰","For Sale","Stuttgart","Luxury Villa with Pool","€1,250,000","total","5 Beds","4 Bath","280 m²","Pool"],
+["🏙️","For Rent","Berlin","Student Apartment - Kreuzberg","€650","/month","1 Bed","1 Bath","32 m²","Near Uni"],
+["🏡","For Sale","Hamburg","Townhouse - Eppendorf","€540,000","total","3 Beds","2 Bath","120 m²","Terrace"],
+["🏢","For Rent","Munich","2-Bed Apartment - Maxvorstadt","€1,480","/month","2 Beds","1 Bath","75 m²","Furnished"],
+["🏠","For Rent","Frankfurt","New 3-Bed - Westend","€1,950","/month","3 Beds","2 Bath","102 m²","Elevator"],
+["🏡","For Sale","Cologne","Modern Villa - Lindenthal","€890,000","total","4 Beds","3 Bath","185 m²","Garage"],
+["🏙️","For Rent","Stuttgart","1-Bed Apartment - City Centre","€980","/month","1 Bed","1 Bath","48 m²","New"],
+];
+const grid=document.getElementById('listGrid');
+grid.innerHTML=homes.map(h=>`
+<article class="card"><div class="card-img">${h[0]}<span>${h[1]} • ${h[2]}</span></div>
+<div class="card-body"><div class="price">${h[4]} <small>${h[5]}</small></div><h3>${h[3]}</h3><p>📍 ${h[2]}, Germany • Verified • Available Now</p><div class="meta"><span>🛏️ ${h[6]}</span><span>🛁 ${h[7]}</span><span>📐 ${h[8]}</span><span>✨ ${h[9]}</span></div>
+<div class="card-btns"><a class="view" href="#contact">View Details</a><a class="agent" href="https://wa.me/${WA}?text=Hello%20Agent%2C%20I%20want%20${encodeURIComponent(h[3])}%20in%20${h[2]}%20${h[4]}" target="_blank">Ask Agent →</a></div></div></article>`).join('');
+
+const people=[
+["Amara O.","Lagos → Berlin","I rent 2-bed in Berlin from DeutschHomes. Agent show me video tour on WhatsApp before I pay. No scam, very honest."],
+["Chinedu E.","Enugu → Munich","I buy house in Munich. Agent help me with all papers, Schufa, contract. I recommend am 100%."],
+["Fatima A.","Abuja → Hamburg","As a student, I fear scam. But Daniel send me real photos, video call inside the house. I pay after I confirm."],
+["Tunde B.","Port Harcourt → Frankfurt","Best agent in Germany. I get my 3-bed in Frankfurt in 5 days. Very fast response on Telegram."],
+["Aisha K.","Kano → Cologne","I contact on Zangi, agent reply in 2 minutes. He find pet-friendly house for my family. Thank you!"],
+["Emeka N.","Onitsha → Stuttgart","I was in Nigeria, agent do everything. I land Germany, my house don ready. Keys collect same day."],
+["Grace O.","Accra → Berlin","From Ghana to Berlin. DeutschHomes help me with Anmeldung and contract. Very professional."],
+["Yusuf M.","Kaduna → Munich","Price na real price. No hidden fee. I pay €1,480, na that one be rent. No extra."],
+["Blessing I.","Benin → Hamburg","I be single mother. Agent find me safe area, near school for my pikin. God bless am."],
+["Olumide S.","Ibadan → Frankfurt","I use Instagram to contact dem. Dem reply quick, send 10 houses. I choose one."],
+["Ngozi C.","Owerri → Cologne","My villa in Cologne na dream. Agent negotiate price down from €920k to €890k for me."],
+["Ibrahim D.","Sokoto → Stuttgart","I no sabi Deutsch. Agent speak English and explain everything. Very patient."],
+["Chioma A.","Aba → Berlin","Student apartment in Kreuzberg, €650. Near university, near bus. Perfect for student."],
+["Kelechi O.","Uyo → Munich","I don use 3 agents before, na only DeutschHomes no chop my money. Very trusted."],
+["Halima B.","Jos → Hamburg","Townhouse in Eppendorf fine well well. Agent do video tour for my family for Nigeria."],
+["David O.","Lagos → Frankfurt","I rent in Westend. Elevator, new building, clean. Agent even help me buy furniture."],
+["Sarah M.","London → Berlin","I move from UK to Berlin. DeutschHomes make am easy. Papers, house, everything."],
+["Ahmed H.","Cairo → Munich","From Egypt to Munich. Agent help with visa documents for house contract."],
+["Funke A.","Abeokuta → Cologne","Family home in Ehrenfeld, pet friendly. My dog happy, my children happy."],
+["Moses K.","Nairobi → Stuttgart","I get 1-bed in Stuttgart city centre. Agent send me location, I check am myself."],
+["Zainab S.","Bauchi → Hamburg","Agent na woman of peace. She no pressure me. She allow me think, then I decide."],
+["Victor P.","Warri → Berlin","I pay after I see house on video. No advance scam. This na real company."],
+["Adaeze U.","Awka → Frankfurt","I buy 3-bed in Sachsenhausen. Parking inclusive. Agent follow me to Notar."],
+["Samuel J.","Calabar → Munich","I be nurse. Agent find house near hospital where I work. Very thoughtful."],
+["Mercy T.","Makurdi → Cologne","Lindenthal villa fine pass photo. Agent honest, no filter lie."],
+["Hassan A.","Maiduguri → Stuttgart","Luxury villa with pool. My family dey enjoy. DeutschHomes na number 1."],
+["Evelyn N.","Delta → Berlin","Mitte apartment modern, furnished. I just carry bag enter. No stress."],
+["Peter O.","Kumasi → Hamburg","From Ghana, I rent studio in Altona. Balcony view fine. Agent good."],
+["Ruth E.","Enugu → Frankfurt","I recommend DeutschHomes to all my friends. Dem don help 4 of my friends too."],
+["Daniel K.","Lagos → Munich","If you dey find house for Germany, no waste time. Chat DeutschHomes on WhatsApp now."],
+];
+const tg=document.getElementById('testiGrid');
+tg.innerHTML=people.map((p,i)=>`
+<div class="tcard"><div class="stars">★★★★★</div><p>"${p[2]}"</p><div class="tperson"><div class="avatar">${p[0][0]}</div><div><b>${p[0]}</b><span>${p[1]} • Verified Client #${i+1}</span></div></div></div>`).join('');
+
+document.getElementById('menuBtn').onclick=()=>{document.getElementById('nav').classList.toggle('open')};
+function sendToAgent(){
+  const n=document.getElementById('name').value||'Hello';
+  const c=document.getElementById('city').value;
+  const m=document.getElementById('msg').value||'I want a house in Germany';
+  const text=`Hello DeutschHomes, my name is ${n}. I want a house in ${c}. ${m}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`,'_blank');
+}
+</script>
+</body>
+</html>
